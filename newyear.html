@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Салют карт: prompt</title>
+<style>
+  body { margin: 0; background: linear-gradient(#070b1f, #3a0d1a) fixed; color: #fff;
+         font: 17px/1.55 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 560px; margin: auto; padding: 28px 18px 60px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; }
+  .sub { color: #aebcf2; margin: 0 0 24px; }
+  ol { padding-left: 22px; } li { margin: 0 0 18px; }
+  a { color: #ffc24d; }
+  .box { position: relative; background: #fffaf0; color: #1b1420; border-radius: 18px;
+         padding: 18px 16px 70px; white-space: pre-wrap; font-weight: 600; box-shadow: 0 0 0 4px #b3202f; }
+  button { position: absolute; right: 12px; bottom: 12px; border: 0; border-radius: 14px; padding: 12px 20px;
+           background: #ff9d3c; color: #0b0f1f; font: 800 17px "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+  .note { color: #aebcf2; font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Найзынхаа нэрийг салют болго 🎆</h1>
+  <p class="sub">Код мэдэх албагүй. 10 минут.</p>
+  <ol>
+    <li><b>Эх төслийг тат.</b> <a href="https://github.com/rsamwilson2323-cloud/happy-new-year-2026">Энэ хуудас</a> руу ороод ногоон <b>Code → Download ZIP</b> дар, задал.</li>
+    <li><b>claude.ai</b> дээр доторх html файлыг хавсаргаад, доорхыг хуулж тавь. [ ] доторхыг өөрийнхөөрөө соль.
+      <div class="box" id="p">Хавсаргасан html картыг найздаа зориулж монгол болгож өг.
+- Салют болж гарах үг: [САРАА], доор нь ШИНЭ ЖИЛИЙН МЭНД!
+- Доод талын картан дээр: [Майхан нурсан ч бид нураагүй 😄]
+- Өөрийн үг: [Зун шинэ майхан авна шүү!]
+- Утасны дэлгэцэд багтдаг, цас ордог болго.
+- Нэр, мэндчилгээг дараа амархан солихоор кодын эхэнд тавь.
+- Эх зохиогчийн нэр, MIT лицензийг кодон дотор үлдээ.
+Нэг index.html файл болгож өг.<button id="b">Хуулах</button></div>
+    </li>
+    <li><b>Линктэй болго.</b> GitHub дээр шинэ Public repo нээгээд index.html-ээ оруул. <b>Settings → Pages → Branch: main → Save.</b> Хэдэн минутын дараа линк чинь гарна. Хүсвэл файлаа шууд явуулсан ч болно.</li>
+    <li><b>Найздаа явуул!</b></li>
+  </ol>
+  <p class="note">Repo бүх хүнд харагдана, тиймээс овог, утасны дугаар бүү бичээрэй.<br>
+  Жишээ: <a href="./">миний хийсэн карт</a> · <a href="https://www.instagram.com/taazaa_artificial/">@taazaa_artificial</a></p>
+</main>
+<script>
+  const b = document.getElementById("b");
+  b.onclick = async () => {
+    const t = document.getElementById("p").firstChild.textContent.trim();
+    try { await navigator.clipboard.writeText(t); b.textContent = "Хуулагдлаа ✓"; }
+    catch { getSelection().selectAllChildren(document.getElementById("p")); b.textContent = "Сонгогдлоо, хуулна уу"; }
+    setTimeout(() => b.textContent = "Хуулах", 2500);
+  };
+</script>
+</body>
+</html>
