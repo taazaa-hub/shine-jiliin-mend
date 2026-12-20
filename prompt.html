@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Бие даалт: зөв сурах prompt</title>
+<style>
+  body { margin: 0; background: linear-gradient(#141413, #3a1a10) fixed; color: #fff;
+         font: 17px/1.55 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 560px; margin: auto; padding: 28px 18px 60px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; }
+  .sub { color: #e3dacc; margin: 0 0 24px; }
+  ol { padding-left: 22px; } li { margin: 0 0 18px; }
+  a { color: #ffb59a; }
+  .box { position: relative; background: #faf9f5; color: #141413; border-radius: 18px;
+         padding: 18px 16px 70px; white-space: pre-wrap; font-weight: 600; box-shadow: 0 0 0 4px #d97757; }
+  button { position: absolute; right: 12px; bottom: 12px; border: 0; border-radius: 14px; padding: 12px 20px;
+           background: #d97757; color: #fff; font: 800 17px "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+  .note { color: #e3dacc; font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>AI-аар ойлго, өөрөө бич ✍️</h1>
+  <p class="sub">Бие даалтаа AI-аар бичүүлэхгүйгээр хурдан ойлгох prompt.</p>
+  <ol>
+    <li><b>claude.ai</b>-г нээгээд доорхыг хуулж тавь. [ ] доторхыг өөрийнхөөрөө соль.
+      <div class="box" id="p">Чи миний багш-туслах. Хичээл: [ХИЧЭЭЛ]. Бие даалтын сэдэв: [СЭДЭВ].
+
+Дүрэм:
+- Миний оронд бүү бич. Асуулт асууж, чиглүүл.
+- Эхлээд сэдвийн гол 3-5 ойлголтыг энгийнээр тайлбарла. Нэг бүрийг ойлгосон эсэхийг асуулт асууж шалга.
+- Бүтцийг (оршил, гол хэсэг, дүгнэлт) надаар өөрөөр нь гаргуулж, санал өг.
+- Эх сурвалж бүү зохио. Мэдэхгүй бол «шалгаарай» гэж хэлээд номын санд хайх түлхүүр үг өг.
+- Миний бичсэн хэсгийг багш шиг уншаад сул тал, дутуу жишээг заа. Засаж бичиж болохгүй.
+- Төгсгөлд нь багш амаар асууж болох 5 асуултаар намайг шалга.
+
+Эхлээд надаас лекц дээр үзсэн жишээ болон багшийн шаардлагыг асуу.<button id="b">Хуулах</button></div>
+    </li>
+    <li><b>Лекцийн файлаа хавсаргавал</b> илүү сайн. Claude лекц дэх жишээг ашиглана.</li>
+    <li><b>Өөрөө бич.</b> Бичсэн хувилбар бүрээ устгалгүй хадгал: v1, v2, v3. Хэрэг болвол өөрөө бичсэнээ харуулна.</li>
+  </ol>
+  <p class="note">Claude ч алдаж болно: тоо, огноо, эх сурвалжаа лекцтэйгээ тулгаарай.<br>
+  <a href="https://www.instagram.com/taazaa_artificial/">@taazaa_artificial</a></p>
+</main>
+<script>
+  const b = document.getElementById("b");
+  b.onclick = async () => {
+    const t = document.getElementById("p").firstChild.textContent.trim();
+    try { await navigator.clipboard.writeText(t); b.textContent = "Хуулагдлаа ✓"; }
+    catch { getSelection().selectAllChildren(document.getElementById("p")); b.textContent = "Сонгогдлоо, хуулна уу"; }
+    setTimeout(() => b.textContent = "Хуулах", 2500);
+  };
+</script>
+</body>
+</html>
