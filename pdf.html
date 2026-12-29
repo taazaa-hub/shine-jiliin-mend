@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PDF-ээр шалгалтад бэлдэх prompt</title>
+<style>
+  body { margin: 0; background: linear-gradient(#141413, #3a1a10) fixed; color: #fff;
+         font: 17px/1.55 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 560px; margin: auto; padding: 28px 18px 60px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; }
+  .sub { color: #e3dacc; margin: 0 0 24px; }
+  ol { padding-left: 22px; } li { margin: 0 0 18px; }
+  a { color: #ffb59a; }
+  .box { position: relative; background: #faf9f5; color: #141413; border-radius: 18px;
+         padding: 18px 16px 70px; white-space: pre-wrap; font-weight: 600; box-shadow: 0 0 0 4px #d97757; }
+  button { position: absolute; right: 12px; bottom: 12px; border: 0; border-radius: 14px; padding: 12px 20px;
+           background: #d97757; color: #fff; font: 800 17px "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+  .note { color: #e3dacc; font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>80 хуудас PDF, 1 орой 📚</h1>
+  <p class="sub">Лекцийн PDF-ээ Claude-аар тоймлуулж, асуулт гаргуулж, өөрийгөө шалгах prompt.</p>
+  <ol>
+    <li><b>claude.ai</b>-г нээгээд PDF-ээ хавсаргана. Хэт том бол бүлгээр нь хувааж хэд хэдэн удаа оруулаарай.</li>
+    <li>Доорхыг хуулж тавь. [ ] доторхыг өөрийнхөөрөө соль.
+      <div class="box" id="p">Хавсаргасан PDF бол миний [ХИЧЭЭЛ]-ийн лекц. Маргааш шалгалттай.
+
+1. Эхлээд бүлэг бүрийн гол санааг 3 мөрөөр тоймло.
+2. Дараа нь шалгалтад гарч болох 10 асуулт гарга. Нэг нэгээр нь асууж, миний хариултыг хүлээ.
+3. Хариулт бүрт PDF-ийн хэдэн хуудаснаас авсныг бич. PDF-д байхгүй зүйл бүү зохио: олдохгүй бол «PDF-д алга» гэж хэл.
+4. Би буруу хариулбал энгийнээр, жишээтэй тайлбарла.
+5. Эцэст нь сэдэв бүрийг би өөрийнхөөрөө тайлбарлая. Алдааг минь засаад, дутуу зүйлийг хэл.
+
+Эхлээд надаас аль бүлгүүд шалгалтад орохыг асуу.<button id="b">Хуулах</button></div>
+    </li>
+    <li><b>Хуудасны дугаарыг шалга.</b> Claude-ийн заасан хуудсыг PDF-ээсээ нээж хар. Таарахгүй бол «энэ хуудсанд алга» гэж хэл.</li>
+    <li><b>Зураг, скан PDF</b> бол текст нь тод байх ёстой. Бүдэг бол Claude буруу уншиж магадгүй.</li>
+  </ol>
+  <p class="note">Claude ч алдаж болно: тоо, огноо, томьёогоо лекцтэйгээ тулгаарай. Хуулах биш, ойлгох гэж ашиглаарай.<br>
+  <a href="https://www.instagram.com/taazaa_artificial/">@taazaa_artificial</a></p>
+</main>
+<script>
+  const b = document.getElementById("b");
+  b.onclick = async () => {
+    const t = document.getElementById("p").firstChild.textContent.trim();
+    try { await navigator.clipboard.writeText(t); b.textContent = "Хуулагдлаа ✓"; }
+    catch { getSelection().selectAllChildren(document.getElementById("p")); b.textContent = "Сонгогдлоо, хуулна уу"; }
+    setTimeout(() => b.textContent = "Хуулах", 2500);
+  };
+</script>
+</body>
+</html>
